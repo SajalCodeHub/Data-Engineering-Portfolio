@@ -1,136 +1,117 @@
 # Data Engineering Portfolio
 
-A collection of hands-on data engineering projects exploring cloud ETL, distributed processing, data warehousing, streaming architectures, and analytical data models.
+A collection of data engineering projects spanning batch and streaming pipelines, cloud-native ETL, dimensional modeling, and analytical data platforms.
 
-These projects include individual technical implementations and collaborative work completed during data engineering training. Original collaborators and project affiliations are acknowledged below.
+## Healthcare Insurance Data Pipeline
 
-## 1. Healthcare Insurance Data Pipeline
-
-**Context:** Takeo Data Engineering Bootcamp - Capstone Project
-
-An end-to-end analytics pipeline designed to integrate healthcare insurance datasets and answer 13 business questions involving claims, subscribers, hospitals, and insurance policy groups.
+Developed as a capstone project during the Takeo Data Engineering Bootcamp, this pipeline integrates healthcare insurance datasets into a centralized analytical warehouse.
 
 ### Architecture
 
-Raw CSV files in S3 -> Databricks / PySpark -> Amazon Redshift -> SQL Analytics
+Amazon S3 -> Databricks / PySpark -> Amazon Redshift -> Analytical Outputs
 
 ### Implementation
 
-- Cleaned and standardized patient, subscriber, claims, and insurance group datasets.
-- Developed reusable configuration and Spark session modules.
-- Organized analytical processing into 13 individual business use cases.
-- Designed a warehouse-based approach for analyzing insurance and healthcare data.
-- Documented requirements and solution architecture.
+- Integrated datasets covering patients, claims, subscribers, hospitals, diseases, and insurance policy groups.
+- Developed PySpark scripts for data cleaning, standardization, deduplication, and missing-value handling.
+- Loaded processed datasets into Redshift Serverless.
+- Implemented 13 analytical use cases covering insurance claims, policy profitability, hospital utilization, subscriber demographics, and premium analysis.
+- Resolved Databricks Serverless storage-access limitations using Boto3-based S3 ingestion.
+- Separated shared configuration, Spark initialization, transformation logic, and analytical processing into reusable Python modules.
 
-### My Contribution
+The system design also incorporates AWS EMR Studio as a Spark execution environment.
 
-Implemented the data cleaning scripts, analytical use cases, and project documentation as part of my capstone.
-
-**Technologies:** Python, PySpark, Databricks, Amazon S3, Redshift Serverless, SQL, Jira
-
-AWS EMR Studio was identified as a deployment target.
+**Technologies:** Python, PySpark, Databricks, Boto3, Amazon S3, Redshift Serverless, SQL, AWS EMR Studio
 
 ---
 
-## 2. COVID-19 Analytics Pipeline
+## COVID-19 Analytics Pipeline
 
-**Context:** Takeo Data Engineering Bootcamp
+An AWS data engineering project that integrates U.S. state-level COVID-19 case and testing datasets into a dimensional analytics warehouse.
 
-An AWS data pipeline that integrates state-level COVID-19 case, mortality, and testing datasets into an analytics-ready warehouse.
+Developed during the Takeo Data Engineering Bootcamp.
 
 ### Architecture
 
-S3 Bronze -> AWS Glue Silver -> AWS Glue Gold -> Amazon Redshift
+S3 Bronze -> Glue Silver -> Glue Gold -> Redshift
 
 ### Implementation
 
-- Standardized raw CSV datasets into partitioned Parquet files.
-- Applied a Bronze, Silver, and Gold medallion architecture.
-- Developed date and state dimension tables.
-- Built fact tables for daily cases and testing metrics.
-- Prepared Redshift table definitions and analytical SQL queries.
+- Integrated datasets from The New York Times, the COVID Tracking Project, and state reference data.
+- Standardized raw CSV files into partitioned Parquet datasets using PySpark.
+- Implemented Bronze, Silver, and Gold processing layers.
+- Designed a star schema with date and state dimensions and separate fact tables for cases and testing.
+- Loaded analytical tables into Redshift using COPY commands.
+- Developed SQL queries for state-level case trends, testing activity, and positivity-rate analysis.
 
-### My Contribution
-
-Developed the PySpark transformation jobs, dimensional data model, Redshift SQL scripts, and project documentation.
-
-**Technologies:** AWS S3, AWS Glue, PySpark, Amazon Redshift, Athena, SQL
-
-**Data sources:** The New York Times and COVID Tracking Project.
+**Technologies:** AWS S3, AWS Glue, PySpark, Amazon Redshift, Athena, SQL, Parquet
 
 ---
 
-## 3. Automated AWS ETL Pipeline
+## Stock Market Streaming Pipeline
 
-**Context:** Takeo Data Engineering Bootcamp
+A collaborative data engineering project designed to ingest live stock market trades and transform streaming events into analytical datasets.
 
-An event-driven pipeline that automatically processes CSV files uploaded to Amazon S3 and converts them into compressed Parquet datasets.
+Developed with [invictusaman](https://github.com/invictusaman).
 
 ### Architecture
 
-S3 Event Notification -> SQS -> Lambda -> AWS Glue -> S3 Parquet Output
+Alpaca WebSocket -> Apache Kafka -> MinIO -> dbt -> Analytical Models
+
+### Technical Design
+
+- Python-based ingestion of stock trade events through the Alpaca WebSocket API.
+- Kafka messaging for separating event producers from downstream processing.
+- Dead-letter queue design for handling failed messages.
+- S3-compatible object storage using MinIO.
+- Bronze, Silver, and Gold transformations for cleaning, deduplication, and OHLCV aggregation.
+- Apache Airflow for workflow orchestration.
+- Containerized development infrastructure using Docker Compose.
+
+I contributed to the project structure, environment configuration, Kafka setup documentation, and collaborative development workflow.
+
+**Technologies:** Python, Apache Kafka, MinIO, dbt, Apache Airflow, Docker, Alpaca Markets API
+
+---
+
+## Automated AWS ETL Pipeline
+
+An event-driven data processing pipeline that automatically converts incoming CSV files into compressed Parquet datasets.
+
+Developed during the Takeo Data Engineering Bootcamp.
+
+### Architecture
+
+S3 Event Notification -> Amazon SQS -> AWS Lambda -> AWS Glue -> Amazon S3
 
 ### Implementation
 
-- Configured S3 event notifications and SQS message handling.
-- Developed a Lambda function to trigger Glue ETL jobs.
-- Implemented CSV-to-Parquet conversion using PySpark.
+- Configured S3 event notifications to initiate processing when new files arrive.
+- Used SQS to decouple file ingestion from downstream processing.
+- Implemented Lambda functions to extract event metadata and trigger Glue jobs.
+- Developed PySpark transformations for CSV-to-Parquet conversion.
 - Handled URL-encoded filenames and S3 notification test events.
-- Used CloudWatch logs to validate execution and troubleshoot issues.
+- Used CloudWatch logs to troubleshoot and validate execution.
 
-### Validation
+A documented test run completed the Glue processing job in 71 seconds and produced Snappy-compressed Parquet output.
 
-The documented test Glue job completed in 71 seconds and produced Snappy-compressed Parquet output.
-
-**Technologies:** AWS S3, SQS, Lambda, Glue, CloudWatch, Python, PySpark
+**Technologies:** Amazon S3, Amazon SQS, AWS Lambda, AWS Glue, CloudWatch, PySpark, Python
 
 ---
 
-## 4. Stock Market Streaming Data Pipeline
+## Additional Engineering Projects
 
-**Context:** Collaborative Data Warehousing Project
+| Project | Focus |
+|---|---|
+| [Ecom Data Platform](https://github.com/SajalCodeHub/Ecom-data-platform) | Kafka, Snowflake, dbt, Airflow, Terraform, data quality |
+| [Fintech Transaction Pipeline](https://github.com/SajalCodeHub/Fintech-pipeline) | Batch processing, medallion architecture, financial analytics |
+| [AWS Event-Driven Pipeline](https://github.com/SajalCodeHub/Aws-event-driven-pipeline) | Queue-driven cloud ETL |
+| [ANCHOR](https://github.com/SajalCodeHub/Anchor-recovery-app) | PostgreSQL, time-series analytics, database security |
+| [SentinelOps](https://github.com/SajalCodeHub/SentinelOps) | Security event analytics, detection engineering, incident correlation |
 
-**Collaborators:** [invictusaman](https://github.com/invictusaman) and [SajalCodeHub](https://github.com/SajalCodeHub)
+## Author
 
-**Status:** In development
+Sajal Bhattarai
 
-A collaborative streaming project designed to ingest live stock market trade events and transform them into analytical datasets.
-
-### Architecture
-
-Alpaca WebSocket -> Kafka -> MinIO -> dbt Bronze/Silver/Gold
-
-Apache Airflow supports workflow orchestration.
-
-### Project Design
-
-- Streaming ingestion through a Kafka event broker.
-- Raw trade event storage in S3-compatible MinIO.
-- Dead-letter queue for event handling.
-- Medallion transformations using dbt.
-- Docker-based local development environment.
-
-### My Verified Contributions
-
-- Project initialization and configuration.
-- Environment configuration and Kafka setup documentation.
-- Technical README development.
-- Pull request workflow and project structure.
-
-**Technologies:** Python, Apache Kafka, MinIO, dbt, Apache Airflow, Docker
-
----
-
-## Additional Projects
-
-- [Fintech Transaction Pipeline](https://github.com/SajalCodeHub/Fintech-pipeline)
-- [AWS Event-Driven Pipeline](https://github.com/SajalCodeHub/Aws-event-driven-pipeline)
-- [SentinelOps](https://github.com/SajalCodeHub/SentinelOps)
-
-## About This Portfolio
-
-This repository contains project case studies rather than mirrors of private source repositories. No confidential datasets, credentials, or restricted source code are included.
-
-Training projects were completed through Takeo Data Engineering Bootcamp. Collaborative work is credited to the original contributors.
-
-[GitHub Profile](https://github.com/SajalCodeHub) | [LinkedIn](https://www.linkedin.com/in/sajal-bhattarai-912347216)
+[GitHub](https://github.com/SajalCodeHub) |
+[LinkedIn](https://www.linkedin.com/in/sajal-bhattarai-912347216)
